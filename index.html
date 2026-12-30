@@ -132,3 +132,286 @@
     }
 
     /* 动画 */
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(120px); }
+    }
+    @keyframes boyBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1deg); }
+    }
+    @keyframes scarfWave {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(-6deg) skewX(-8deg); }
+    }
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes windDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes sway {
+      0%, 100% { transform: skewX(0deg); }
+      50% { transform: skewX(6deg); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    .cloud-a { animation: cloudDrift 22s linear infinite alternate; }
+    .cloud-b { animation: cloudDrift 30s linear infinite alternate-reverse; }
+    .boy-group { animation: boyBounce 0.7s ease-in-out infinite; transform-origin: 480px 360px; }
+    .scarf { animation: scarfWave 0.6s ease-in-out infinite; transform-origin: 472px 282px; }
+    .wheel-f { animation: wheelSpin 0.45s linear infinite; transform-origin: 515px 404px; }
+    .wheel-b { animation: wheelSpin 0.45s linear infinite; transform-origin: 446px 404px; }
+    .wind { stroke-dasharray: 40 30 18 40; animation: windDash 1.4s linear infinite; }
+    .grass-sway { animation: sway 2.8s ease-in-out infinite; transform-origin: bottom center; }
+    .glint { animation: sparkle 2s ease-in-out infinite; }
+    .glint2 { animation: sparkle 2.6s ease-in-out infinite 0.7s; }
+
+    @media (max-width: 600px) {
+      .caption-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="manga-frame">
+    <div class="scene-wrap">
+      <div class="title-card">
+        <div class="jp">海風とキックスクーター</div>
+        <h1>海风、田野与滑板车</h1>
+      </div>
+
+      <div class="bubble">顺着海风一直往前冲吧——！</div>
+
+      <svg class="scene" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b97ff" />
+            <stop offset="55%" stop-color="#87d8ff" />
+            <stop offset="100%" stop-color="#fff4d6" />
+          </linearGradient>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1976d2" />
+            <stop offset="60%" stop-color="#2ea8e6" />
+            <stop offset="100%" stop-color="#8ce8ff" />
+          </linearGradient>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6cc76f" />
+            <stop offset="100%" stop-color="#3e9c55" />
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9be05a" />
+            <stop offset="100%" stop-color="#53ab45" />
+          </linearGradient>
+          <linearGradient id="fieldNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b7ea5c" />
+            <stop offset="100%" stop-color="#62b33d" />
+          </linearGradient>
+          <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7ebd2" />
+            <stop offset="100%" stop-color="#e3c99b" />
+          </linearGradient>
+        </defs>
+
+        <!-- 天空 -->
+        <rect width="960" height="310" fill="url(#skyGrad)" />
+
+        <!-- 太阳光晕 -->
+        <circle cx="770" cy="115" r="78" fill="#fff7c2" opacity="0.35" />
+        <circle cx="770" cy="115" r="46" fill="#fffbe0" stroke="#161b26" stroke-width="2" opacity="0.9" />
+
+        <!-- 云朵 (新海诚/吉卜力厚涂感) -->
+        <g class="cloud-a">
+          <path d="M90 140 Q110 95 155 105 Q175 68 228 82 Q265 65 292 102 Q330 100 342 140 Z"
+                fill="#ffffff" stroke="#161b26" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M105 138 Q160 128 240 132 Q300 130 332 138" stroke="#c8e7ff" stroke-width="6" fill="none" opacity="0.8" />
+        </g>
+        <g class="cloud-b">
+          <path d="M510 112 Q530 78 568 85 Q592 52 636 68 Q670 60 688 92 Q718 92 726 112 Z"
+                fill="#ffffff" stroke="#161b26" stroke-width="2.2" stroke-linejoin="round" />
+        </g>
+        <g opacity="0.85">
+          <path d="M320 198 Q340 180 370 186 Q390 170 420 184 Q445 182 455 198 Z" fill="#fff" />
+        </g>
+
+        <!-- 远方海鸥 -->
+        <g stroke="#161b26" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M645 148 Q653 140 660 148 Q667 140 675 148" />
+          <path d="M685 162 Q691 156 697 162 Q703 156 709 162" />
+          <path d="M590 165 Q595 160 600 165 Q605 160 610 165" />
+        </g>
+
+        <!-- 远处的海面 -->
+        <rect x="0" y="232" width="960" height="82" fill="url(#seaGrad)" />
+        <line x1="0" y1="232" x2="960" y2="232" stroke="#161b26" stroke-width="2" />
+
+        <!-- 海面波光 -->
+        <g stroke="#e6fbff" stroke-width="3" stroke-linecap="round">
+          <line class="glint" x1="690" y1="246" x2="740" y2="246" />
+          <line class="glint2" x1="720" y1="258" x2="800" y2="258" />
+          <line class="glint" x1="750" y1="270" x2="835" y2="270" />
+          <line class="glint2" x1="120" y1="252" x2="180" y2="252" opacity="0.6" />
+          <line class="glint" x1="210" y1="264" x2="260" y2="264" opacity="0.5" />
+          <line class="glint2" x1="470" y1="255" x2="530" y2="255" opacity="0.6" />
+        </g>
+
+        <!-- 海面小帆船 -->
+        <g transform="translate(808, 212)">
+          <path d="M0 20 L26 20 L22 25 L4 25 Z" fill="#ff6b4a" stroke="#161b26" stroke-width="1.5" />
+          <path d="M13 2 L13 20 L24 18 Z" fill="#fff" stroke="#161b26" stroke-width="1.5" />
+          <path d="M12 6 L4 18 L12 18 Z" fill="#fff6d6" stroke="#161b26" stroke-width="1.2" />
+        </g>
+
+        <!-- 远景海岸岬角 -->
+        <path d="M0 250 Q160 220 340 252 Q470 272 600 282 L600 320 L0 320 Z" fill="url(#hillFar)" stroke="#161b26" stroke-width="2.5" />
+
+        <!-- 中景田野山丘 -->
+        <path d="M0 290 Q240 245 500 286 Q760 248 960 284 L960 400 L0 400 Z" fill="url(#hillMid)" stroke="#161b26" stroke-width="2.5" />
+
+        <!-- 田野里的乡间小木屋 & 电线杆 -->
+        <g transform="translate(150, 240)">
+          <rect x="0" y="14" width="38" height="24" fill="#fff3d9" stroke="#161b26" stroke-width="2" />
+          <path d="M-5 15 L19 0 L43 15 Z" fill="#e85d4a" stroke="#161b26" stroke-width="2" />
+          <rect x="14" y="23" width="10" height="15" fill="#7c5032" stroke="#161b26" stroke-width="1.5" />
+        </g>
+        <g transform="translate(835, 224)" stroke="#161b26" stroke-width="2.2">
+          <line x1="0" y1="0" x2="0" y2="62" />
+          <line x1="-14" y1="8" x2="14" y2="8" />
+        </g>
+
+        <!-- 近景大田野 -->
+        <path d="M0 348 Q260 322 520 340 Q760 322 960 342 L960 540 L0 540 Z" fill="url(#fieldNear)" stroke="#161b26" stroke-width="3" />
+
+        <!-- 田野小路 -->
+        <path d="M0 445 Q300 412 520 414 Q760 416 960 375 L960 418 Q740 462 490 465 Q260 468 0 515 Z"
+              fill="url(#roadGrad)" stroke="#161b26" stroke-width="2.8" />
+        <path d="M60 472 Q300 438 520 438 Q760 440 940 398" stroke="#c9a977" stroke-width="2" stroke-dasharray="16 14" fill="none" />
+
+        <!-- 漫画速度风线 -->
+        <g class="wind" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+          <line x1="80" y1="305" x2="340" y2="305" />
+          <line x1="120" y1="358" x2="395" y2="358" />
+          <line x1="60" y1="402" x2="350" y2="402" />
+          <line x1="590" y1="330" x2="860" y2="330" />
+        </g>
+
+        <!-- 地面阴影 -->
+        <ellipse cx="480" cy="422" rx="68" ry="11" fill="#3a6b28" opacity="0.45" />
+
+        <!-- 骑滑板车的男孩 (日韩少年漫风) -->
+        <g class="boy-group">
+          <!-- 飘动的围巾/领巾 -->
+          <g class="scarf">
+            <path d="M472 280 Q435 270 392 282 Q420 295 458 292 Z" fill="#ff5a4f" stroke="#161b26" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M470 284 Q432 292 385 304 Q415 314 456 300 Z" fill="#ff7b6b" stroke="#161b26" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- 滑板车底座与轮子 -->
+          <rect x="440" y="394" width="84" height="10" rx="5" fill="#2d3a4b" stroke="#161b26" stroke-width="2.5" />
+          <!-- 前叉 & 车把杆 -->
+          <line x1="514" y1="398" x2="504" y2="298" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" />
+          <line x1="514" y1="398" x2="504" y2="298" stroke="#161b26" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="494" y1="298" x2="516" y2="298" stroke="#ff5a4f" stroke-width="9" stroke-linecap="round" />
+          <line x1="494" y1="298" x2="516" y2="298" stroke="#161b26" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- 后轮 -->
+          <g class="wheel-b">
+            <circle cx="446" cy="404" r="13" fill="#ffce4a" stroke="#161b26" stroke-width="3" />
+            <circle cx="446" cy="404" r="4" fill="#161b26" />
+            <line x1="446" y1="392" x2="446" y2="416" stroke="#161b26" stroke-width="1.8" />
+          </g>
+          <!-- 前轮 -->
+          <g class="wheel-f">
+            <circle cx="515" cy="404" r="13" fill="#ffce4a" stroke="#161b26" stroke-width="3" />
+            <circle cx="515" cy="404" r="4" fill="#161b26" />
+            <line x1="515" y1="392" x2="515" y2="416" stroke="#161b26" stroke-width="1.8" />
+          </g>
+
+          <!-- 后腿（蹬地动作） -->
+          <path d="M466 340 L440 374 L416 382" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M466 340 L440 374 L416 382" fill="none" stroke="#2f5da8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 后鞋 -->
+          <path d="M402 382 L422 376 L426 390 L404 392 Z" fill="#ff5a4f" stroke="#161b26" stroke-width="2.5" />
+
+          <!-- 前腿（踩在滑板车上） -->
+          <path d="M476 342 L488 370 L478 390" fill="none" stroke="#161b26" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M476 342 L488 370 L478 390" fill="none" stroke="#2f5da8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 前鞋 -->
+          <path d="M470 388 L496 386 L496 396 L470 396 Z" fill="#ffffff" stroke="#161b26" stroke-width="2.5" />
+
+          <!-- 书包 -->
+          <rect x="444" y="294" width="24" height="36" rx="6" fill="#ffce4a" stroke="#161b26" stroke-width="2.5" transform="rotate(-12 456 312)" />
+
+          <!-- 躯干（白色衬衫 + 蓝白运动风外套） -->
+          <path d="M460 284 L488 282 L494 342 L456 344 Z" fill="#ffffff" stroke="#161b26" stroke-width="2.8" stroke-linejoin="round" />
+          <path d="M476 284 L488 282 L494 342 L478 342 Z" fill="#3a86ff" opacity="0.22" />
+
+          <!-- 手臂扶着车把 -->
+          <path d="M482 292 L506 298" fill="none" stroke="#161b26" stroke-width="12" stroke-linecap="round" />
+          <path d="M482 292 L506 298" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+          <circle cx="508" cy="298" r="6" fill="#ffdfc4" stroke="#161b26" stroke-width="2.2" />
+
+          <!-- 头部 -->
+          <circle cx="484" cy="252" r="24" fill="#ffdfc4" stroke="#161b26" stroke-width="2.8" />
+          <!-- 腮红 -->
+          <ellipse cx="496" cy="260" rx="5" ry="2.5" fill="#ff8f8f" opacity="0.65" />
+          <!-- 眼睛与笑容 -->
+          <path d="M493 250 L499 250" stroke="#161b26" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M492 262 Q498 267 503 261" fill="none" stroke="#161b26" stroke-width="2.2" stroke-linecap="round" />
+          <!-- 随风吹起的黑发 -->
+          <path d="M460 256 Q452 232 472 224 Q492 216 508 232 Q518 240 506 248 Q492 236 478 244 Q468 248 462 262 Z"
+                fill="#1d2433" stroke="#161b26" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M454 240 L442 234 L458 246" fill="#1d2433" stroke="#161b26" stroke-width="2" />
+          <path d="M458 232 L446 220 L466 228" fill="#1d2433" stroke="#161b26" stroke-width="2" />
+        </g>
+
+        <!-- 前景随风摇曳的野花与青草 -->
+        <g class="grass-sway">
+          <g stroke="#161b26" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M70 540 Q62 490 82 465" stroke="#2c7a2f" stroke-width="5" />
+            <path d="M88 540 Q98 485 118 470" stroke="#3d9938" stroke-width="5" />
+            <path d="M220 540 Q212 498 228 478" stroke="#2c7a2f" stroke-width="4" />
+            <path d="M760 540 Q748 488 776 462" stroke="#2c7a2f" stroke-width="5" />
+            <path d="M830 540 Q842 492 864 468" stroke="#3d9938" stroke-width="5" />
+            <path d="M900 540 Q888 490 912 456" stroke="#2c7a2f" stroke-width="6" />
+          </g>
+          <!-- 小花 -->
+          <g>
+            <circle cx="82" cy="465" r="7" fill="#fff" stroke="#161b26" stroke-width="1.8" />
+            <circle cx="82" cy="465" r="2.8" fill="#ffbe0b" />
+            <circle cx="118" cy="470" r="6" fill="#ff8fab" stroke="#161b26" stroke-width="1.8" />
+            <circle cx="118" cy="470" r="2.4" fill="#fff" />
+            <circle cx="776" cy="462" r="7" fill="#ffbe0b" stroke="#161b26" stroke-width="1.8" />
+            <circle cx="776" cy="462" r="2.5" fill="#fff" />
+            <circle cx="864" cy="468" r="6.5" fill="#fff" stroke="#161b26" stroke-width="1.8" />
+            <circle cx="864" cy="468" r="2.5" fill="#ff5a4f" />
+          </g>
+        </g>
+
+        <!-- 飘落的花瓣 -->
+        <g fill="#fff" opacity="0.9">
+          <ellipse cx="320" cy="240" rx="5" ry="2.5" transform="rotate(-25 320 240)" />
+          <ellipse cx="640" cy="360" rx="5" ry="2.5" transform="rotate(20 640 360)" />
+          <ellipse cx="190" cy="390" rx="4.5" ry="2" transform="rotate(-40 190 390)" />
+          <ellipse cx="730" cy="295" rx="4" ry="2" transform="rotate(35 730 295)" />
+        </g>
+      </svg>
+
+      <div class="halftone"></div>
+    </div>
+
+    <div class="caption-bar">
+      <span>第 01 话 · 穿过开满野花的山坡，就能看见那片闪烁着阳光的大海。</span>
+      <span class="tag">SUMMER EP.01</span>
+    </div>
+  </div>
+</body>
+</html>
